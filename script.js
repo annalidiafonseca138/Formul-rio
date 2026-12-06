@@ -131,3 +131,37 @@ function validarDataNascimento(input) {
     limparErro(input);
     return true;
 }
+// pega o formulario e os 4 campos que precisam ser validados
+const form = document.getElementById("formulario");
+const campoNascimento = document.getElementById("nascimento");
+const campoCpf = document.getElementById("cpf");
+const campoEmail = document.getElementById("email");
+const campoTelefone = document.getElementById("telefone");
+
+// valida na hora que a pessoa termina de digitar e sai do campo (blur)
+campoNascimento.addEventListener("blur", () => validarDataNascimento(campoNascimento));
+campoCpf.addEventListener("blur", () => validarCPF(campoCpf));
+campoEmail.addEventListener("blur", () => validarEmail(campoEmail));
+campoTelefone.addEventListener("blur", () => validarTelefone(campoTelefone));
+
+// valida tudo de uma vez quando clicar no botao "Fazer inscricao"
+form.addEventListener("submit", (evento) => {
+    evento.preventDefault(); // segura o envio da pagina para conferir os campos primeiro
+
+    const nascimentoOk = validarDataNascimento(campoNascimento);
+    const cpfOk = validarCPF(campoCpf);
+    const emailOk = validarEmail(campoEmail);
+    const telefoneOk = validarTelefone(campoTelefone);
+
+    if (nascimentoOk && cpfOk && emailOk && telefoneOk) {
+        alert("Inscrição validada com sucesso!");
+    }
+});
+
+// limpa as mensagens de erro vermelhas quando clicar em "Cancelar"
+form.addEventListener("reset", () => {
+    limparErro(campoNascimento);
+    limparErro(campoCpf);
+    limparErro(campoEmail);
+    limparErro(campoTelefone);
+});
