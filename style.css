@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #1c1c1c;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+.formulario {
+    background: white;
+    width: 450px;
+    padding: 40px;
+    border-radius: 10px 0 0 0;
+}
+
+h1 {
+    font-size: 22px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+h3 {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form > label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+form > input,
+form > select {
+    height: 35px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 17px;
+}
+
+form label:has(#termos) {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+#termos {
+    margin-top: 3px;
+}
+
+button {
+    padding: 12px;
+    background: #263da5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.painel-visual {
+    width: 430px;
+    height: 573px;
+    background: #263da5;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    border-radius: 0 10px 10px 0;
+}
+
+/* Homem estudando */
+.estudante {
+    position: absolute;
+    width: 260px;
+    height: 280px;
+    object-fit: contain;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+/* Lápis */
+.lapis {
+    position: absolute;
+    width: 100px;
+    height: 380px;
+    object-fit: contain;
+    top: 50px;
+    right: 80px;
+    z-index: 1;
+}
+
+/* Título */
+.painel-visual h2 {
+    position: absolute;
+    top: 390px;
+    color: white;
+    font-size: 22px;
+}
+
+/* Texto */
+.painel-visual p {
+    position: absolute;
+    top: 435px;
+    color: white;
+    font-size: 13px;
+    text-align: center;
+}
