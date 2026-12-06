@@ -51,3 +51,83 @@ function validarTelefone(input) {
     limparErro(input);
     return true;
 }
+// confere se o CPF tem 11 numeros e faz a conta dos dois ultimos digitos
+function validarCPF(input) {
+    // tira pontos e tracos para ficar so com os numeros
+    const cpf = input.value.replace(/\D/g, "");
+
+    // tem que ter 11 numeros e nao pode ser tudo igual tipo 11111111111
+    if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) {
+        mostrarErro(input, "Insira um CPF válido com 11 números");
+        return false;
+    }
+
+    // conta do primeiro digito verificador (o 10o numero)
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+        soma += Number(cpf[i]) * (10 - i);
+    }
+    let resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) resto = 0;
+
+    if (resto !== Number(cpf[9])) {
+        mostrarErro(input, "CPF inválido, confira os números digitados");
+        return false;
+    }
+
+    // conta do segundo digito verificador (o 11o numero)
+    soma = 0;
+    for (let i = 0; i < 10; i++) {
+        soma += Number(cpf[i]) * (11 - i);
+    }
+    resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) resto = 0;
+
+    if (resto !== Number(cpf[10])) {
+        mostrarErro(input, "CPF inválido, confira os números digitados");
+        return false;
+    }
+
+    limparErro(input);
+    return true;
+}
+
+// confere se a data de nascimento existe de verdade e nao esta no futuro
+function validarDataNascimento(input) {
+    const valor = input.value;
+
+    if (!valor) {
+        mostrarErro(input, "Informe uma data de nascimento válida");
+        return false;
+    }
+
+    // separa ano, mes e dia do formato YYYY-MM-DD
+    const partes = valor.split("-");
+    const ano = Number(partes[0]);
+    const mes = Number(partes[1]);
+    const dia = Number(partes[2]);
+
+    // monta a data e checa se o mes/dia nao mudaram sozinhos (tipo 31/02 virar marco)
+    const dataDigitada = new Date(ano, mes - 1, dia);
+    const dataExiste =
+        dataDigitada.getFullYear() === ano &&
+        dataDigitada.getMonth() === mes - 1 &&
+        dataDigitada.getDate() === dia;
+
+    if (!dataExiste) {
+        mostrarErro(input, "Essa data não existe, confira o dia e o mês");
+        return false;
+    }
+
+    // compara com a data de hoje zerando as horas
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    if (dataDigitada > hoje) {
+        mostrarErro(input, "A data de nascimento não pode ser no futuro");
+        return false;
+    }
+
+    limparErro(input);
+    return true;
+}
